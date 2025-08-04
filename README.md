@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coach Bill
+
+A modern Next.js application with Railway deployment and Neon database integration.
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 with App Router, React 19, TypeScript
+- **Styling**: Tailwind CSS 4
+- **Database**: PostgreSQL (Neon) with Drizzle ORM
+- **Deployment**: Railway
+- **Type Safety**: TypeScript with strict mode, Zod validation
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22.x LTS
+- npm 9.x
+- Neon database account
+- Railway account (for deployment)
+
+### Local Development
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables:
+   - Copy `.env.example` to `.env.local`
+   - Add your Neon database URL
+   - Update other environment variables as needed
+
+4. Push database schema to development database:
+   ```bash
+   npm run db:push
+   ```
+
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+Visit [http://localhost:3000](http://localhost:3000) to see your application.
+
+## Available Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev          # Start development server with Turbopack
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+npm run lint:fix     # Fix ESLint issues
+npm run type-check   # Run TypeScript type checking
+npm run db:generate  # Generate database migrations
+npm run db:push      # Push schema to development database
+npm run db:studio    # Open Drizzle Studio
+npm run db:migrate   # Run database migrations (production)
+npm run claude:cleanup # Clean up .claude/archive directory
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+.claude/             # AI-generated utilities and documentation
+├── scripts/         # Helper scripts
+├── docs/            # Architecture documentation
+└── archive/         # Temporary experiments (clean after each session)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+src/
+├── app/             # Next.js App Router pages
+├── components/      # React components
+│   ├── ui/          # Base UI components
+│   └── features/    # Feature-specific components
+├── lib/             # Utilities and configurations
+├── hooks/           # Custom React hooks
+├── types/           # TypeScript type definitions
+└── db/              # Database schema and configurations
+    └── schema/      # Drizzle schema definitions
 
-## Learn More
+docs/                # Project documentation
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Database Management
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project uses Drizzle ORM with Neon PostgreSQL.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Development Workflow
 
-## Deploy on Vercel
+1. Make schema changes in `src/db/schema/`
+2. Push changes to development database: `npm run db:push`
+3. Use Drizzle Studio to inspect data: `npm run db:studio`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Production Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Generate migration files: `npm run db:generate`
+2. Review generated SQL in `drizzle/` directory
+3. Deploy with migrations: `npm run db:migrate`
+
+## Deployment
+
+### Railway Deployment
+
+1. Connect your GitHub repository to Railway
+2. Set environment variables in Railway dashboard:
+   - `DATABASE_URL` - Your Neon database URL
+   - `RAILWAY_DEPLOYMENT` - Set to `true`
+   - Other environment variables as needed
+
+3. Railway will automatically deploy on git push to main branch
+
+## Development Standards
+
+This project follows strict engineering standards:
+
+- **TypeScript**: Strict mode enabled with no `any` types
+- **Components**: All components must include `data-testid` attributes
+- **Error Handling**: Graceful error handling with user feedback
+- **Code Quality**: Run `npm run pre-commit` before committing
+- **DRY Principle**: Extract common logic to hooks/utilities
+
+See `CLAUDE.md` in the Downloads folder for detailed engineering standards.
+
+## Contributing
+
+1. Create a feature branch
+2. Make your changes
+3. Run `npm run pre-commit` to ensure code quality
+4. Submit a pull request
+
+## License
+
+[Your License Here]
